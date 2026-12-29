@@ -1,0 +1,86 @@
+{
+  "schema": 1,
+  "language": "en",
+  "name": "English",
+  "version": "1.0.0",
+  "entries": [
+    {
+      "concept": "apple",
+      "term": "apple",
+      "definition": "A fruit that grows on a tree.",
+      "category": "food",
+      "forms": [
+        "apples"
+      ],
+      "example": "I eat an apple."
+    },
+    {
+      "concept": "butterfly",
+      "term": "butterfly",
+      "definition": "An insect with colourful wings.",
+      "category": "animals",
+      "forms": [
+        "butterflies"
+      ],
+      "example": "A butterfly visits the flowers."
+    },
+    {
+      "concept": "sunflower",
+      "term": "sunflower",
+      "definition": "A tall plant with a large yellow flower.",
+      "category": "nature",
+      "forms": [
+        "sunflowers"
+      ],
+      "example": "The sunflower grows in the garden."
+    },
+    {
+      "concept": "rainbow",
+      "term": "rainbow",
+      "definition": "An arc of colours in the sky.",
+      "category": "nature",
+      "forms": [
+        "rainbows"
+      ],
+      "example": "We saw a rainbow after the rain."
+    },
+    {
+      "concept": "rabbit",
+      "term": "rabbit",
+      "definition": "A small animal with long ears.",
+      "category": "animals",
+      "forms": [
+        "rabbits"
+      ],
+      "example": "The rabbit eats grass."
+    },
+    {
+      "concept": "book",
+      "term": "book",
+      "definition": "A set of pages with words or pictures.",
+      "category": "learning",
+      "forms": [
+        "books"
+      ],
+      "example": "We read a book together."
+    },
+    {
+      "concept": "sun",
+      "term": "sun",
+      "definition": "The star that gives Earth light and warmth.",
+      "category": "nature",
+      "forms": [],
+      "example": "The sun shines in the sky."
+    },
+    {
+      "concept": "tree",
+      "term": "tree",
+      "definition": "A plant with a trunk and branches.",
+      "category": "nature",
+      "forms": [
+        "trees"
+      ],
+      "example": "A bird sits in the tree."
+    }
+  ]
+}

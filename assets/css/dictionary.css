@@ -1,0 +1,13 @@
+
+#lbab-root #lbab-dictionary input,#lbab-root #lbab-dictionary select{display:block;width:100%;box-sizing:border-box;margin:4px 0 10px;padding:8px;border:1px solid currentColor;border-radius:7px;background:var(--lbab-panel-bg,transparent);color:inherit;font:inherit}
+#lbab-root #lbab-dictionary label{display:block;font-weight:600;font-size:inherit;margin-top:6px}
+#lbab-root .lbab-dict-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:8px 0}
+#lbab-root .lbab-dict-results button{overflow-wrap:anywhere;min-width:0;white-space:normal}
+#lbab-root .lbab-dict-card,#lbab-root [data-ld-pro-extra]:not(:empty){margin:12px 0;padding:12px;border:1px solid currentColor;border-radius:12px;text-align:start}
+#lbab-root .lbab-dict-card img,#lbab-root [data-ld-pro-extra] img{display:block;width:100%;max-height:140px;object-fit:contain;margin:0 auto 8px}
+#lbab-root .lbab-dict-card h4{font-size:1.35em;margin:8px 0;overflow-wrap:anywhere}
+#lbab-root #lbab-dictionary [hidden]{display:none!important}
+#lbab-root #lbab-dictionary button:focus-visible,#lbab-root #lbab-dictionary input:focus-visible,#lbab-root #lbab-dictionary select:focus-visible{outline:3px solid currentColor;outline-offset:2px}
+#lbab-root [data-ld-pro-extra] .lbab-dict-results img{height:72px;width:100%;object-fit:contain}
+
+#lbab-root .lbab-tabs{flex-wrap:wrap} #lbab-root .lbab-tabs .lbab-tab{min-width:0;flex:1 1 auto;white-space:normal;overflow-wrap:anywhere}

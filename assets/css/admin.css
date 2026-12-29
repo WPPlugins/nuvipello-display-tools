@@ -1,0 +1,175 @@
+/* Display Tools admin screen (Settings > Display Tools). Everything is scoped to .lbab-admin. */
+.lbab-admin {
+  --lbab-a: #377c70;       /* brand green */
+  --lbab-a-dark: #1f5a4f;
+  --lbab-a-soft: #eaf4f0;
+  --lbab-ink: #1d2327;
+  --lbab-mute: #50575e;
+  --lbab-line: #dcdcde;
+  --lbab-card: #fff;
+  max-width: 1100px;
+  color: var(--lbab-ink);
+}
+.lbab-admin *, .lbab-admin *::before, .lbab-admin *::after { box-sizing: border-box; }
+.lbab-admin .lbab-muted { color: var(--lbab-mute); font-size: 13px; line-height: 1.5; }
+
+/* Header band */
+.lbab-admin .lbab-adm-hero {
+  display: flex; align-items: center; gap: 16px; flex-wrap: wrap;
+  margin: 18px 0 16px; padding: 18px 22px;
+  background: linear-gradient(135deg, var(--lbab-a-soft), #fff 70%);
+  border: 1px solid var(--lbab-line); border-radius: 14px;
+}
+.lbab-admin .lbab-adm-mark {
+  display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 14px;
+  background: var(--lbab-a); color: #fff; font-size: 22px; font-weight: 800; letter-spacing: -.02em;
+}
+.lbab-admin .lbab-adm-hero-text { flex: 1 1 280px; min-width: 0; }
+.lbab-admin .lbab-adm-hero h1 { margin: 0 0 2px; padding: 0; font-size: 24px; line-height: 1.2; font-weight: 700; }
+.lbab-admin .lbab-adm-hero p { margin: 0; color: var(--lbab-mute); font-size: 13px; }
+.lbab-admin .lbab-adm-hero-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+
+/* Tabs */
+.lbab-admin .lbab-adm-tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; padding: 0; border: 0; }
+.lbab-admin:not(.lbab-admin-js) .lbab-adm-tabs { display: none; }
+.lbab-admin .nav-tab.lbab-adm-tab {
+  float: none; margin: 0; cursor: pointer; font: inherit; font-size: 14px; font-weight: 600; line-height: 1;
+  padding: 11px 16px; border: 1px solid var(--lbab-line); border-radius: 999px; background: #fff; color: var(--lbab-ink);
+}
+.lbab-admin .nav-tab.lbab-adm-tab:hover { border-color: var(--lbab-a); color: var(--lbab-a-dark); }
+.lbab-admin .nav-tab.lbab-adm-tab.nav-tab-active { background: var(--lbab-a); border-color: var(--lbab-a); color: #fff; }
+.lbab-admin .nav-tab.lbab-adm-tab:focus-visible { outline: 3px solid #2752c6; outline-offset: 2px; }
+
+/* Panels and cards */
+.lbab-admin .lbab-admin-panel { padding: 0 0 4px; }
+.lbab-admin .lbab-admin-panel[hidden] { display: none; }
+.lbab-admin .lbab-admin-panel:focus-visible { outline: 3px solid #2752c6; outline-offset: 4px; border-radius: 12px; }
+.lbab-admin .lbab-adm-card {
+  background: var(--lbab-card); border: 1px solid var(--lbab-line); border-radius: 14px;
+  padding: 20px 22px; margin: 0 0 16px;
+}
+.lbab-admin .lbab-adm-card h2 { margin: 0 0 8px; padding: 0; font-size: 16px; line-height: 1.3; font-weight: 700; }
+.lbab-admin .lbab-adm-card h3 { margin: 18px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--lbab-mute); }
+.lbab-admin .lbab-adm-card > p.lbab-muted { margin: 0 0 12px; }
+.lbab-admin .lbab-adm-note { margin: 4px 0 0; }
+.lbab-admin .lbab-admin-submit { margin: 4px 0 8px; padding: 0; }
+.lbab-admin .lbab-input { width: 100%; max-width: 460px; min-height: 40px; }
+
+/* Chips */
+.lbab-admin .lbab-chip {
+  display: inline-block; padding: 4px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; line-height: 1.2;
+  border: 1px solid transparent; white-space: nowrap; width: fit-content;
+}
+.lbab-admin .lbab-chip-ok { background: #e3f3e8; color: #14532d; border-color: #b7dfc3; }
+.lbab-admin .lbab-chip-pro { background: #fdf0d5; color: #7a4a00; border-color: #efd39a; }
+.lbab-admin .lbab-chip-planned { background: #eef0f2; color: #3c434a; border-color: #d4d8dc; }
+
+/* Switch rows */
+.lbab-admin .lbab-switch-row { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-top: 1px solid #f0f0f1; cursor: pointer; }
+.lbab-admin .lbab-adm-card h2 + .lbab-switch-row { border-top: 0; }
+.lbab-admin .lbab-sw { position: relative; flex: none; width: 46px; height: 26px; margin-top: 1px; }
+.lbab-admin .lbab-sw input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; z-index: 1; }
+.lbab-admin .lbab-sw-track { position: absolute; inset: 0; border-radius: 999px; background: #8c8f94; transition: background .15s; }
+.lbab-admin .lbab-sw-track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .15s; box-shadow: 0 1px 2px rgba(0,0,0,.3); }
+.lbab-admin .lbab-sw input:checked + .lbab-sw-track { background: var(--lbab-a); }
+.lbab-admin .lbab-sw input:checked + .lbab-sw-track::after { transform: translateX(20px); }
+.lbab-admin .lbab-sw input:focus-visible + .lbab-sw-track { outline: 3px solid #2752c6; outline-offset: 2px; }
+.lbab-admin .lbab-sw-text { display: grid; gap: 2px; }
+.lbab-admin .lbab-sw-text strong { font-size: 14px; }
+
+/* Choice cards (radio buttons) */
+.lbab-admin .lbab-choice-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.lbab-admin .lbab-choice-col, .lbab-admin .lbab-choice-grid { display: grid; gap: 10px; }
+.lbab-admin .lbab-choice-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); }
+.lbab-admin .lbab-choice-card { position: relative; display: block; cursor: pointer; }
+.lbab-admin .lbab-choice-card input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; z-index: 1; }
+.lbab-admin .lbab-cc-body {
+  align-content: start;
+  display: grid; gap: 3px; min-width: 120px; height: 100%; padding: 12px 14px 12px 42px; position: relative;
+  border: 2px solid var(--lbab-line); border-radius: 12px; background: #fff;
+}
+.lbab-admin .lbab-cc-body::before {
+  content: ""; position: absolute; left: 14px; top: 14px; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid #8c8f94; background: #fff;
+}
+.lbab-admin .lbab-choice-card:hover .lbab-cc-body { border-color: var(--lbab-a); }
+.lbab-admin .lbab-choice-card input:checked + .lbab-cc-body { border-color: var(--lbab-a); background: var(--lbab-a-soft); }
+.lbab-admin .lbab-choice-card input:checked + .lbab-cc-body::before { border-color: var(--lbab-a); background: radial-gradient(circle, var(--lbab-a) 0 45%, #fff 50%); }
+.lbab-admin .lbab-choice-card input:focus-visible + .lbab-cc-body { outline: 3px solid #2752c6; outline-offset: 2px; }
+.lbab-admin .lbab-choice-card input:disabled + .lbab-cc-body { opacity: .6; cursor: not-allowed; }
+.lbab-admin fieldset[disabled] .lbab-choice-card, .lbab-admin fieldset[disabled] .lbab-choice-card input { cursor: not-allowed; }
+.lbab-admin fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+
+/* Colour swatches */
+.lbab-admin .lbab-swatches { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.lbab-admin .lbab-swatch {
+  width: 36px; height: 36px; padding: 0; border-radius: 50%; cursor: pointer; background: var(--lbab-sw);
+  border: 3px solid #fff; box-shadow: 0 0 0 1px #8c8f94;
+}
+.lbab-admin .lbab-swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--lbab-ink); }
+.lbab-admin .lbab-swatch:focus-visible { outline: 3px solid #2752c6; outline-offset: 3px; }
+.lbab-admin .lbab-color { width: 52px; height: 36px; padding: 2px; border: 1px solid #8c8f94; border-radius: 8px; background: #fff; cursor: pointer; }
+
+/* Feature cards */
+.lbab-admin .lbab-feature-grid { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.lbab-admin .lbab-feature-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; margin: 0; padding: 14px; border: 1px solid var(--lbab-line); border-radius: 12px; background: #fcfcfc; }
+.lbab-admin .lbab-feature-card strong { font-size: 14px; }
+.lbab-admin .lbab-feature-card .lbab-muted { flex: 1; }
+
+/* Profile cards */
+.lbab-admin .lbab-profile-grid { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.lbab-admin .lbab-profile-card { display: flex; align-items: center; gap: 12px; margin: 0; padding: 12px; border: 1px solid var(--lbab-line); border-radius: 12px; background: #fcfcfc; }
+.lbab-admin .lbab-profile-card strong { display: block; font-size: 14px; }
+.lbab-admin .lbab-profile-icon { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 10px; background: var(--lbab-a-soft); color: var(--lbab-a-dark); }
+.lbab-admin .lbab-profile-icon svg { width: 22px; height: 22px; }
+
+/* Plan card */
+.lbab-admin .lbab-plan-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 16px; }
+.lbab-admin .lbab-plan-label { margin: 0; }
+.lbab-admin .lbab-plan-name { margin: 0; font-size: 28px; font-weight: 800; line-height: 1.1; }
+.lbab-admin .lbab-plan-text { flex-basis: 100%; margin: 8px 0 0; color: var(--lbab-mute); }
+
+@media (max-width: 600px) {
+  .lbab-admin .lbab-adm-hero-meta { align-items: flex-start; }
+  .lbab-admin .lbab-adm-card { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lbab-admin .lbab-sw-track, .lbab-admin .lbab-sw-track::after { transition: none; }
+}
+
+/* Pro marker on tabs, and the Save button in the plugin's own colour */
+.lbab-admin .lbab-tab-pro {
+  display: inline-block; margin-left: 4px; padding: 1px 6px; border-radius: 999px; font-size: 10px; font-weight: 800; line-height: 1.5;
+  letter-spacing: .05em; text-transform: uppercase; background: #fdf0d5; color: #7a4a00; vertical-align: 1px;
+}
+.lbab-admin .nav-tab.lbab-adm-tab.nav-tab-active .lbab-tab-pro { background: rgba(255,255,255,.92); color: #1f5a4f; }
+.lbab-admin .lbab-admin-submit[hidden] { display: none; }
+.lbab-admin .button-primary, .lbab-admin .lbab-admin-submit .button-primary {
+  background: var(--lbab-a); border-color: var(--lbab-a-dark); color: #fff; min-height: 40px; padding: 0 22px; border-radius: 8px; font-weight: 600; box-shadow: none; text-shadow: none;
+}
+.lbab-admin .button-primary:hover, .lbab-admin .button-primary:focus { background: var(--lbab-a-dark); border-color: var(--lbab-a-dark); color: #fff; }
+.lbab-admin .button-primary:focus-visible { outline: 3px solid #2752c6; outline-offset: 2px; }
+
+/* Responsive sidebar; existing tab panels and settings form remain unchanged. */
+.lbab-admin {max-width:1440px;}
+.lbab-admin .lbab-adm-form {min-width:0;}
+.lbab-admin .lbab-adm-group {display:block;padding:10px 10px 3px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--lbab-mute);}
+@media(min-width:960px){
+ .lbab-admin.lbab-admin-js .lbab-adm-layout {display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start;}
+ .lbab-admin .lbab-adm-tabs {flex-direction:column;flex-wrap:nowrap;gap:4px;padding:12px;background:#fff;border:1px solid var(--lbab-line);border-radius:14px;}
+ .lbab-admin .nav-tab.lbab-adm-tab {display:flex;align-items:center;justify-content:space-between;text-align:left;white-space:normal;min-height:40px;margin:0;border-radius:8px;}
+}
+@media(max-width:959px){.lbab-admin .lbab-adm-group {flex-basis:100%;padding-top:6px;}.lbab-admin .lbab-adm-tabs {gap:5px;}}
+
+/* Shared settings navigation (Free and Pro). */
+.lbab-admin .lbab-adm-navigation[hidden], .lbab-admin .lbab-adm-dirty[hidden] {display:none;}
+.lbab-admin .lbab-adm-navigation {position:sticky;top:32px;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:10px 12px;margin:0 0 14px;background:#fff;border:1px solid var(--lbab-line);border-radius:12px;box-shadow:0 3px 10px #0000000a;}
+.lbab-admin .lbab-adm-nav-buttons,.lbab-admin .lbab-adm-nav-meta {display:flex;align-items:center;flex-wrap:wrap;gap:8px;}
+.lbab-admin .lbab-adm-nav-buttons .button {min-height:36px;border-radius:7px;}
+.lbab-admin .lbab-adm-crumb {font-weight:600;color:var(--lbab-ink);}
+.lbab-admin .lbab-adm-dirty {color:#854d0e;font-weight:600;}
+@media(min-width:960px) {
+ .lbab-admin.lbab-admin-js .lbab-adm-tabs {position:sticky;top:44px;max-height:calc(100vh - 64px);overflow-y:auto;overscroll-behavior:contain;}
+}
+@media(max-width:782px) {.lbab-admin .lbab-adm-navigation {top:46px;}}
+@media(max-width:600px) {.lbab-admin .lbab-adm-navigation {top:0;}}
